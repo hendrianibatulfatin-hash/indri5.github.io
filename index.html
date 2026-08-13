@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Battle Barisan Aritmatika - Kelas X SMA</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    :root {
+        --blue: #4f8cff;
+        --purple: #8b5cf6;
+        --pink: #ec4899;
+        --yellow: #facc15;
+        --orange: #fb923c;
+        --green: #22c55e;
+        --red: #ef4444;
+        --dark: #172554;
+        --white: #ffffff;
+    }
+
+    body {
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        min-height: 100vh;
+        color: var(--dark);
+        background:
+            radial-gradient(circle at 10% 20%, #fff7ad 0 7%, transparent 8%),
+            radial-gradient(circle at 90% 15%, #ffc4e1 0 8%, transparent 9%),
+            radial-gradient(circle at 80% 85%, #bde7ff 0 10%, transparent 11%),
+            linear-gradient(135deg, #8ed8ff, #c4b5fd 50%, #f9a8d4);
+        overflow-x: hidden;
+    }
+
+    button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+    }
+
+    .particles {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+    }
+
+    .particle {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        background: rgba(255,255,255,.65);
+        border-radius: 50%;
+        animation: float 8s infinite ease-in-out;
+    }
+
+    @keyframes float {
+        0%,100% {
+            transform: translateY(0) rotate(0);
+        }
+        50% {
+            transform: translateY(-100px) rotate(180deg);
+        }
+    }
+
+    .app {
+        position: relative;
+        z-index: 1;
+        width: min(1100px, 94%);
+        margin: 25px auto;
+    }
+
+    .screen {
+        display: none;
+        animation: fadeIn .4s ease;
+    }
+
+    .screen.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ================= MENU ================= */
+
+    .menu-card {
+        min-height: 90vh;
+        background: rgba(255,255,255,.88);
+        backdrop-filter: blur(10px);
+        border-radius: 35px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 25px 70px rgba(31,41,55,.25);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: clamp(40px, 7vw, 75px);
+        margin-bottom: 10px;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .title {
+        font-size: clamp(32px, 6vw, 64px);
+        font-weight: 900;
+        background: linear-gradient(90deg, #2563eb, #9333ea, #ec4899);
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: 0 4px 20px rgba(139,92,246,.2);
+    }
+
+    .subtitle {
+        margin: 15px auto 30px;
+        max-width: 650px;
+        font-size: 19px;
+        color: #475569;
+        line-height: 1.6;
+    }
+
+    .hero-preview {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 80px;
+        margin: 20px 0 35px;
+        font-size: 85px;
+    }
+
+    .hero-preview .vs {
+        font-size: 32px;
+        font-weight: 900;
+        color: #ef4444;
+    }
+
+    .menu-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn {
+        padding: 15px 28px;
+        border-radius: 18px;
+        font-size: 17px;
+        font-weight: 800;
+        color: white;
+        transition: .2s;
+        box-shadow: 0 8px 0 rgba(0,0,0,.12);
+    }
+
+    .btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 0 rgba(0,0,0,.12);
+    }
+
+    .btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 4px 0 rgba(0,0,0,.12);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg,#2563eb,#7c3aed);
+    }
+
+    .btn-green {
+        background: linear-gradient(135deg,#16a34a,#22c55e);
+    }
+
+    .btn-orange {
+        background: linear-gradient(135deg,#f97316,#facc15);
+    }
+
+    .btn-pink {
+        background: linear-gradient(135deg,#db2777,#ec4899);
+    }
+
+    .btn-gray {
+        background: #64748b;
+    }
+
+    /* ================= GAME ================= */
+
+    .game-card {
+        background: rgba(255,255,255,.94);
+        border-radius: 30px;
+        padding: 22px;
+        box-shadow: 0 20px 60px rgba(31,41,55,.25);
+    }
+
+    .topbar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .stat {
+        background: #f1f5f9;
+        border-radius: 16px;
+        padding: 12px 15px;
+        font-weight: 800;
+    }
+
+    .stat.center {
+        text-align: center;
+        background: linear-gradient(135deg,#fef3c7,#fde68a);
+    }
+
+    .stat.right {
+        text-align: right;
+    }
+
+    .battle-arena {
+        background:
+            linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),
+            linear-gradient(135deg,#bae6fd,#ddd6fe,#fbcfe8);
+        border-radius: 25px;
+        padding: 25px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .battle-arena.shake {
+        animation: shake .4s;
+    }
+
+    @keyframes shake {
+        0%,100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+    }
+
+    .fighters {
+        display: grid;
+        grid-template-columns: 1fr 100px 1fr;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .fighter {
+        position: relative;
+    }
+
+    .character {
+        font-size: 95px;
+        display: inline-block;
+        filter: drop-shadow(0 10px 8px rgba(0,0,0,.18));
+    }
+
+    .character.attack {
+        animation: attack .5s;
+    }
+
+    @keyframes attack {
+        50% {
+            transform: translateX(50px) scale(1.15) rotate(10deg);
+        }
+    }
+
+    .enemy .character.attack {
+        animation: enemyAttack .5s;
+    }
+
+    @keyframes enemyAttack {
+        50% {
+            transform: translateX(-50px) scale(1.15) rotate(-10deg);
+        }
+    }
+
+    .fighter-name {
+        font-size: 20px;
+        font-weight: 900;
+        margin: 5px;
+    }
+
+    .vs {
+        font-size: 30px;
+        font-weight: 900;
+        color: #dc2626;
+        text-shadow: 2px 2px white;
+    }
+
+    .hp-container {
+        width: 90%;
+        margin: auto;
+    }
+
+    .hp-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .hp-bar {
+        height: 18px;
+        background: #e2e8f0;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 3px solid white;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,.15);
+    }
+
+    .hp-fill {
+        height: 100%;
+        width: 100%;
+        transition: width .6s ease;
+        background: linear-gradient(90deg,#22c55e,#84cc16);
+        border-radius: 20px;
+    }
+
+    .enemy .hp-fill {
+        background: linear-gradient(90deg,#ef4444,#f97316);
+    }
+
+    .damage {
+        position: absolute;
+        font-size: 38px;
+        font-weight: 900;
+        color: #ef4444;
+        text-shadow: 2px 2px white;
+        animation: damageFloat 1s forwards;
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    @keyframes damageFloat {
+        0% {
+            opacity: 1;
+            transform: translateY(0) scale(.7);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(-80px) scale(1.3);
+        }
+    }
+
+    .question-box {
+        background: white;
+        border-radius: 22px;
+        padding: 25px;
+        margin-top: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.1);
+    }
+
+    .question-number {
+        display: inline-block;
+        background: linear-gradient(135deg,#7c3aed,#ec4899);
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .question {
+        font-size: 21px;
+        font-weight: 800;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .option {
+        padding: 16px;
+        border-radius: 16px;
+        background: #eff6ff;
+        border: 3px solid #bfdbfe;
+        color: #1e3a8a;
+        font-size: 17px;
+        font-weight: 800;
+        transition: .2s;
+    }
+
+    .option:hover {
+        transform: scale(1.02);
+        background: #dbeafe;
+        border-color: #60a5fa;
+    }
+
+    .option.correct {
+        background: #dcfce7;
+        border-color: #22c55e;
+        color: #166534;
+    }
+
+    .option.wrong {
+        background: #fee2e2;
+        border-color: #ef4444;
+        color: #991b1b;
+    }
+
+    .option:disabled {
+        cursor: not-allowed;
+    }
+
+    .battle-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+    }
+
+    .timer {
+        text-align: center;
+        margin-bottom: 10px;
+        font-weight: 900;
+        color: #7c3aed;
+    }
+
+    .timer.warning {
+        color: #ef4444;
+        animation: pulse .5s infinite alternate;
+    }
+
+    @keyframes pulse {
+        to { transform: scale(1.08); }
+    }
+
+    /* ================= MODAL ================= */
+
+    .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15,23,42,.65);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .modal.show {
+        display: flex;
+    }
+
+    .modal-content {
+        background: white;
+        width: min(700px,100%);
+        max-height: 90vh;
+        overflow-y: auto;
+        border-radius: 28px;
+        padding: 30px;
+        animation: modalIn .3s;
+    }
+
+    @keyframes modalIn {
+        from {
+            transform: scale(.8);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .modal h2 {
+        color: #7c3aed;
+        margin-bottom: 15px;
+    }
+
+    .material {
+        background: #f8fafc;
+        padding: 18px;
+        border-radius: 18px;
+        margin: 12px 0;
+        line-height: 1.7;
+    }
+
+    .formula {
+        background: linear-gradient(135deg,#dbeafe,#ede9fe);
+        padding: 20px;
+        border-radius: 18px;
+        text-align: center;
+        font-size: 25px;
+        font-weight: 900;
+        color: #4338ca;
+        margin: 15px 0;
+    }
+
+    /* ================= RESULT ================= */
+
+    .result-card {
+        background: rgba(255,255,255,.95);
+        border-radius: 30px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 25px 70px rgba(31,41,55,.25);
+    }
+
+    .victory-icon {
+        font-size: 100px;
+        animation: bounce 1.5s infinite;
+    }
+
+    .result-title {
+        font-size: 45px;
+        font-weight: 900;
+        background: linear-gradient(90deg,#f97316,#eab308,#22c55e);
+        -webkit-background-clip: text;
+        color: transparent;
+        margin: 10px;
+    }
+
+    .result-grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 15px;
+        margin: 25px 0;
+    }
+
+    .result-item {
+        background: #f8fafc;
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .result-item strong {
+        display: block;
+        font-size: 28px;
+        color: #7c3aed;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 15px 25px;
+        border-radius: 50px;
+        background: linear-gradient(135deg,#facc15,#fb923c);
+        color: white;
+        font-size: 20px;
+        font-weight: 900;
+        box-shadow: 0 8px 20px rgba(249,115,22,.3);
+    }
+
+    .explanation {
+        margin-top: 20px;
+        padding: 18px;
+        background: #eff6ff;
+        border-left: 6px solid #3b82f6;
+        border-radius: 12px;
+        text-align: left;
+        line-height: 1.7;
+    }
+
+    .hint-box {
+        background: #fef3c7;
+        color: #92400e;
+        padding: 15px;
+        border-radius: 15px;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    .confetti {
+        position: fixed;
+        top: -20px;
+        font-size: 25px;
+        z-index: 200;
+        animation: confettiFall 3s linear forwards;
+    }
+
+    @keyframes confettiFall {
+        to {
+            transform: translateY(110vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:700px) {
+        .menu-card {
+            padding: 25px 15px;
+        }
+
+        .hero-preview {
+            gap: 25px;
+            font-size: 60px;
+        }
+
+        .fighters {
+            grid-template-columns: 1fr 50px 1fr;
+        }
+
+        .character {
+            font-size: 65px;
+        }
+
+        .vs {
+            font-size: 20px;
+        }
+
+        .options {
+            grid-template-columns: 1fr;
+        }
+
+        .topbar {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .topbar .center {
+            grid-column: 1 / -1;
+            grid-row: 1;
+        }
+
+        .result-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .question {
+            font-size: 18px;
+        }
+    }
+
+    @media(max-width:450px) {
+        .result-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .character {
+            font-size: 50px;
+        }
+
+        .battle-arena {
+            padding: 12px;
+        }
+
+        .btn {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="app">
+
+    <!-- ================= MENU ================= -->
+
+    <section id="menuScreen" class="screen active">
+        <div class="menu-card">
+
+            <div class="logo">⚔️📐</div>
+
+            <h1 class="title">BATTLE BARISAN<br>ARITMATIKA</h1>
+
+            <p class="subtitle">
+                Gunakan logikamu, susun barisannya,
+                kalahkan musuhnya! 🎯
+                <br>
+                Game matematika kelas X SMA berbasis
+                kehidupan sehari-hari.
+            </p>
+
+            <div class="hero-preview">
+                <span>🧙‍♂️</span>
+                <span class="vs">VS</span>
+                <span>👹</span>
+            </div>
+
+            <div class="menu-buttons">
+                <button class="btn btn-primary" onclick="startGame()">
+                    🎮 MULAI BATTLE
+                </button>
+
+                <button class="btn btn-green" onclick="showMaterial()">
+                    📚 MATERI
+                </button>
+
+                <button class="btn btn-orange" onclick="showGuide()">
+                    🏆 PANDUAN
+                </button>
+            </div>
+
+            <p style="margin-top:25px;color:#64748b;font-weight:bold;">
+                🧠 Belajar • ⚔️ Bertarung • 🏆 Menang
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- ================= GAME ================= -->
+
+    <section id="gameScreen" class="screen">
+
+        <div class="game-card">
+
+            <div class="topbar">
+
+                <div class="stat">
+                    ❤️ HP:
+                    <span id="playerHpText">100</span>
+                </div>
+
+                <div class="stat center">
+                    ⚔️ LEVEL <span id="levelText">1</span>
+                    <br>
+                    <small id="levelName">TRAINING ZONE</small>
+                </div>
+
+                <div class="stat right">
+                    ⭐ <span id="scoreText">0</span>
+                    &nbsp; 🔥 x<span id="comboText">0</span>
+                </div>
+
+            </div>
+
+            <div class="battle-arena" id="battleArena">
+
+                <div class="fighters">
+
+                    <div class="fighter player">
+                        <div class="character" id="playerCharacter">🧙‍♂️</div>
+                        <div class="fighter-name">MATH HERO</div>
+
+                        <div class="hp-container">
+                            <div class="hp-label">
+                                <span>❤️ HP</span>
+                                <span id="playerHpSmall">100/100</span>
+                            </div>
+                            <div class="hp-bar">
+                                <div class="hp-fill" id="playerHpBar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vs">VS</div>
+
+                    <div class="fighter enemy">
+                        <div class="character" id="enemyCharacter">👹</div>
+                        <div class="fighter-name" id="enemyName">
+                            GOBLIN SUKU
+                        </div>
+
+                        <div class="hp-container">
+                            <div class="hp-label">
+                                <span>❤️ HP</span>
+                                <span id="enemyHpSmall">100/100</span>
+                            </div>
+                            <div class="hp-bar">
+                                <div class="hp-fill" id="enemyHpBar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="timer" id="timer">
+                    ⏱️ Waktu: 30 detik
+                </div>
+
+                <div class="question-box">
+
+                    <div class="question-number" id="questionNumber">
+                        ROUND 1
+                    </div>
+
+                    <div class="question" id="questionText">
+                        Soal akan muncul di sini.
+                    </div>
+
+                    <div class="options" id="optionsContainer">
+                    </div>
+
+                    <div id="feedback"></div>
+
+                    <div class="battle-actions">
+
+                        <button class="btn btn-orange"
+                                onclick="useHint()"
+                                id="hintButton">
+                            💡 HINT
+                        </button>
+
+                        <button class="btn btn-gray"
+                                onclick="backToMenu()">
+                            🏠 MENU
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= RESULT ================= -->
+
+    <section id="resultScreen" class="screen">
+
+        <div class="result-card">
+
+            <div class="victory-icon" id="resultIcon">🏆</div>
+
+            <h1 class="result-title" id="resultTitle">
+                VICTORY!
+            </h1>
+
+            <p id="resultMessage">
+                Selamat! Kamu berhasil!
+            </p>
+
+            <div class="result-grid">
+
+                <div class="result-item">
+                    ⭐ SCORE
+                    <strong id="finalScore">0</strong>
+                </div>
+
+                <div class="result-item">
+                    🎯 AKURASI
+                    <strong id="finalAccuracy">0%</strong>
+                </div>
+
+                <div class="result-item">
+                    🔥 COMBO
+                    <strong id="finalCombo">0</strong>
+                </div>
+
+                <div class="result-item">
+                    ✅ BENAR
+                    <strong id="finalCorrect">0</strong>
+                </div>
+
+                <div class="result-item">
+                    ❌ SALAH
+                    <strong id="finalWrong">0</strong>
+                </div>
+
+                <div class="result-item">
+                    🏅 LEVEL
+                    <strong id="finalLevel">1</strong>
+                </div>
+
+            </div>
+
+            <div class="badge" id="badge">
+                🌱 KEEP TRAINING
+            </div>
+
+            <div style="margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+
+                <button class="btn btn-primary" onclick="startGame()">
+                    🔄 MAIN LAGI
+                </button>
+
+                <button class="btn btn-green" onclick="copyResult()">
+                    📋 SALIN HASIL
+                </button>
+
+                <button class="btn btn-gray" onclick="backToMenu()">
+                    🏠 MENU UTAMA
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ================= MODAL MATERI ================= -->
+
+<div class="modal" id="materialModal">
+
+    <div class="modal-content">
+
+        <h2>📚 MATERI BARISAN ARITMATIKA</h2>
+
+        <div class="material">
+            <h3>🔎 Apa itu Barisan Aritmatika?</h3>
+
+            <p>
+                Barisan aritmatika adalah barisan bilangan yang
+                mempunyai selisih atau beda yang sama antara
+                dua suku yang berurutan.
+            </p>
+        </div>
+
+        <div class="material">
+
+            <h3>Contoh</h3>
+
+            <p>
+                3, 7, 11, 15, 19, ...
+            </p>
+
+            <p>
+                Beda:
+                <strong>b = 7 − 3 = 4</strong>
+            </p>
+
+        </div>
+
+        <div class="formula">
+            Un = a + (n − 1)b
+        </div>
+
+        <div class="material">
+
+            <h3>📌 Keterangan</h3>
+
+            <p>
+                <strong>a</strong> = suku pertama
+                <br>
+                <strong>b</strong> = beda
+                <br>
+                <strong>n</strong> = nomor suku
+                <br>
+                <strong>Un</strong> = suku ke-n
+            </p>
+
+        </div>
+
+        <div class="material">
+
+            <h3>🌎 Dalam Kehidupan Sehari-hari</h3>
+
+            <p>
+                Barisan aritmatika dapat digunakan untuk
+                menganalisis pola jumlah kursi, tabungan,
+                susunan benda, jumlah tanaman, anak tangga,
+                tempat duduk stadion, dan berbagai pola
+                pertambahan yang teratur.
+            </p>
+
+        </div>
+
+        <button class="btn btn-primary"
+                onclick="closeModal('materialModal')">
+            ✨ MENGERTI!
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL PANDUAN ================= -->
+
+<div class="modal" id="guideModal">
+
+    <div class="modal-content">
+
+        <h2>🏆 PANDUAN BATTLE</h2>
+
+        <div class="material">
+            <h3>⚔️ Cara Bermain</h3>
+
+            <p>
+                1. Tekan tombol MULAI BATTLE.
+                <br>
+                2. Baca soal dengan teliti.
+                <br>
+                3. Pilih jawaban yang paling tepat.
+                <br>
+                4. Jawaban benar memberikan damage.
+                <br>
+                5. Jawaban salah mengurangi HP.
+                <br>
+                6. Kalahkan semua musuh!
+            </p>
+        </div>
+
+        <div class="material">
+            <h3>🔥 Combo</h3>
+            <p>
+                Jawab benar berturut-turut untuk mendapatkan
+                combo dan bonus skor.
+            </p>
+        </div>
+
+        <div class="material">
+            <h3>💡 Hint</h3>
+            <p>
+                Gunakan hint jika mengalami kesulitan.
+                Setiap hint mengurangi 20 poin.
+            </p>
+        </div>
+
+        <button class="btn btn-primary"
+                onclick="closeModal('guideModal')">
+            🚀 SIAP BATTLE!
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   DATA SOAL
+===================================================== */
+
+const questionBank = [
+
+    {
+        question:
+        "Rina menabung Rp10.000 pada minggu pertama. Setiap minggu jumlah uang yang ditabung bertambah Rp5.000. Berapa uang yang ditabung Rina pada minggu ke-10?",
+        options: [
+            "Rp50.000",
+            "Rp55.000",
+            "Rp60.000",
+            "Rp65.000"
+        ],
+        answer: 1,
+        explanation:
+        "a = 10.000, b = 5.000, n = 10. U10 = 10.000 + (10−1)(5.000) = 55.000."
+    },
+
+    {
+        question:
+        "Sebuah gedung memiliki susunan kursi. Baris pertama memiliki 12 kursi, baris kedua 16 kursi, baris ketiga 20 kursi. Berapa kursi pada baris ke-10?",
+        options: [
+            "44 kursi",
+            "48 kursi",
+            "52 kursi",
+            "56 kursi"
+        ],
+        answer: 1,
+        explanation:
+        "a = 12 dan b = 4. U10 = 12 + 9(4) = 48."
+    },
+
+    {
+        question:
+        "Jumlah anak tangga sebuah bangunan mengikuti pola 15 cm, 18 cm, 21 cm, 24 cm, ... Berapa tinggi anak tangga ke-12?",
+        options: [
+            "45 cm",
+            "48 cm",
+            "51 cm",
+            "54 cm"
+        ],
+        answer: 1,
+        explanation:
+        "a = 15, b = 3. U12 = 15 + 11(3) = 48 cm."
+    },
+
+    {
+        question:
+        "Sebuah stadion memiliki 20 kursi pada baris pertama. Setiap baris berikutnya bertambah 5 kursi. Berapa kursi pada baris ke-15?",
+        options: [
+            "85",
+            "90",
+            "95",
+            "100"
+        ],
+        answer: 2,
+        explanation:
+        "a = 20, b = 5. U15 = 20 + 14(5) = 90. Jadi jawabannya seharusnya 90.",
+        corrected: true
+    },
+
+    {
+        question:
+        "Perhatikan barisan: 8, 13, 18, 23, ... Berapakah suku ke-20?",
+        options: [
+            "98",
+            "103",
+            "108",
+            "113"
+        ],
+        answer: 1,
+        explanation:
+        "a = 8 dan b = 5. U20 = 8 + 19(5) = 103."
+    },
+
+    {
+        question:
+        "Sebuah toko memberikan diskon bertingkat. Hari pertama Rp5.000, hari kedua Rp8.000, hari ketiga Rp11.000. Berapa diskon pada hari ke-20?",
+        options: [
+            "Rp59.000",
+            "Rp62.000",
+            "Rp65.000",
+            "Rp68.000"
+        ],
+        answer: 1,
+        explanation:
+        "a = 5.000 dan b = 3.000. U20 = 5.000 + 19(3.000) = 62.000."
+    },
+
+    {
+        question:
+        "Seorang siswa berlari 2 km pada hari pertama. Setiap hari jaraknya bertambah 0,5 km. Berapa jarak yang ditempuh pada hari ke-8?",
+        options: [
+            "5 km",
+            "5,5 km",
+            "6 km",
+            "6,5 km"
+        ],
+        answer: 1,
+        explanation:
+        "a = 2, b = 0,5. U8 = 2 + 7(0,5) = 5,5 km."
+    },
+
+    {
+        question:
+        "Sebuah taman memiliki susunan pot tanaman. Baris pertama 6 pot, baris kedua 9 pot, baris ketiga 12 pot. Berapa pot pada baris ke-14?",
+        options: [
+            "42",
+            "45",
+            "48",
+            "51"
+        ],
+        answer: 1,
+        explanation:
+        "a = 6 dan b = 3. U14 = 6 + 13(3) = 45."
+    },
+
+    {
+        question:
+        "Pola bilangan 25, 30, 35, 40, ... memiliki beda sebesar ...",
+        options: [
+            "3",
+            "4",
+            "5",
+            "6"
+        ],
+        answer: 2,
+        explanation:
+        "Beda diperoleh dari 30 − 25 = 5."
+    },
+
+    {
+        question:
+        "Sebuah tempat parkir memiliki 10 kendaraan pada baris pertama dan bertambah 3 kendaraan pada setiap baris. Berapa kendaraan pada baris ke-18?",
+        options: [
+            "58",
+            "61",
+            "64",
+            "67"
+        ],
+        answer: 1,
+        explanation:
+        "a = 10, b = 3. U18 = 10 + 17(3) = 61."
+    },
+
+    {
+        question:
+        "Andi menyisihkan uang Rp20.000 pada minggu pertama dan meningkatkan tabungannya Rp10.000 setiap minggu. Berapa tabungan pada minggu ke-12?",
+        options: [
+            "Rp120.000",
+            "Rp125.000",
+            "Rp130.000",
+            "Rp135.000"
+        ],
+        answer: 2,
+        explanation:
+        "U12 = 20.000 + 11(10.000) = 130.000."
+    },
+
+    {
+        question:
+        "Sebuah pola lampu pada dekorasi terdiri dari 4 lampu pada baris pertama, 7 pada baris kedua, dan 10 pada baris ketiga. Berapa lampu pada baris ke-16?",
+        options: [
+            "46",
+            "49",
+            "52",
+            "55"
+        ],
+        answer: 1,
+        explanation:
+        "a = 4 dan b = 3. U16 = 4 + 15(3) = 49."
+    },
+
+    {
+        question:
+        "Barisan 100, 95, 90, 85, ... memiliki beda ...",
+        options: [
+            "-10",
+            "-5",
+            "5",
+            "10"
+        ],
+        answer: 1,
+        explanation:
+        "b = 95 − 100 = −5."
+    },
+
+    {
+        question:
+        "Sebuah tangga memiliki tinggi anak tangga 20 cm pada posisi pertama. Setiap posisi berikutnya bertambah 2 cm. Berapa tinggi posisi ke-11?",
+        options: [
+            "38 cm",
+            "40 cm",
+            "42 cm",
+            "44 cm"
+        ],
+        answer: 2,
+        explanation:
+        "U11 = 20 + 10(2) = 40 cm. Jadi jawaban yang benar adalah 40 cm.",
+        corrected: true
+    },
+
+    {
+        question:
+        "Seorang pedagang menjual 15 barang pada hari pertama. Penjualan meningkat 4 barang setiap hari. Berapa barang yang terjual pada hari ke-9?",
+        options: [
+            "43",
+            "47",
+            "51",
+            "55"
+        ],
+        answer: 1,
+        explanation:
+        "U9 = 15 + 8(4) = 47 barang."
+    },
+
+    {
+        question:
+        "Sebuah aula memiliki baris kursi dengan pola 18, 22, 26, 30, ... Jika pola berlanjut, berapa kursi pada baris ke-13?",
+        options: [
+            "62",
+            "66",
+            "70",
+            "74"
+        ],
+        answer: 1,
+        explanation:
+        "U13 = 18 + 12(4) = 66."
+    },
+
+    {
+        question:
+        "Seorang siswa membaca 5 halaman buku pada hari pertama. Setiap hari ia membaca 3 halaman lebih banyak. Berapa halaman yang dibaca pada hari ke-10?",
+        options: [
+            "29",
+            "32",
+            "35",
+            "38"
+        ],
+        answer: 1,
+        explanation:
+        "U10 = 5 + 9(3) = 32 halaman."
+    },
+
+    {
+        question:
+        "Barisan 7, 12, 17, 22, ... Suku ke-15 adalah ...",
+        options: [
+            "72",
+            "77",
+            "82",
+            "87"
+        ],
+        answer: 1,
+        explanation:
+        "U15 = 7 + 14(5) = 77."
+    },
+
+    {
+        question:
+        "Sebuah peternakan memiliki 30 ayam pada kandang pertama, 35 pada kandang kedua, dan 40 pada kandang ketiga. Berapa ayam pada kandang ke-10?",
+        options: [
+            "70",
+            "75",
+            "80",
+            "85"
+        ],
+        answer: 1,
+        explanation:
+        "U10 = 30 + 9(5) = 75 ayam."
+    },
+
+    {
+        question:
+        "Dalam sebuah perlombaan, poin peserta pada ronde pertama adalah 10. Setiap ronde berikutnya bertambah 6 poin. Berapa poin pada ronde ke-12?",
+        options: [
+            "70",
+            "76",
+            "82",
+            "88"
+        ],
+        answer: 1,
+        explanation:
+        "U12 = 10 + 11(6) = 76."
+    },
+
+    {
+        question:
+        "Barisan 50, 45, 40, 35, ... Jika diteruskan, suku ke-12 adalah ...",
+        options: [
+            "-5",
+            "0",
+            "5",
+            "10"
+        ],
+        answer: 0,
+        explanation:
+        "a = 50 dan b = −5. U12 = 50 + 11(−5) = −5."
+    },
+
+    {
+        question:
+        "Seorang siswa menargetkan membaca 10 halaman pada hari pertama dan menambah 2 halaman setiap hari. Berapa halaman pada hari ke-15?",
+        options: [
+            "36",
+            "38",
+            "40",
+            "42"
+        ],
+        answer: 1,
+        explanation:
+        "U15 = 10 + 14(2) = 38 halaman."
+    },
+
+    {
+        question:
+        "Sebuah pola kursi memiliki 8 kursi pada baris pertama dan bertambah 6 kursi setiap baris. Berapa kursi pada baris ke-9?",
+        options: [
+            "50",
+            "56",
+            "60",
+            "62"
+        ],
+        answer: 1,
+        explanation:
+        "U9 = 8 + 8(6) = 56."
+    },
+
+    {
+        question:
+        "Jumlah tanaman pada baris pertama adalah 9. Setiap baris berikutnya bertambah 4 tanaman. Berapa tanaman pada baris ke-17?",
+        options: [
+            "69",
+            "73",
+            "77",
+            "81"
+        ],
+        answer: 1,
+        explanation:
+        "U17 = 9 + 16(4) = 73."
+    },
+
+    {
+        question:
+        "Sebuah program latihan dimulai dengan 12 push-up. Setiap hari jumlah push-up bertambah 3. Berapa push-up pada hari ke-14?",
+        options: [
+            "48",
+            "51",
+            "54",
+            "57"
+        ],
+        answer: 1,
+        explanation:
+        "U14 = 12 + 13(3) = 51."
+    },
+
+    {
+        question:
+        "Barisan 11, 15, 19, 23, ... Suku ke-25 adalah ...",
+        options: [
+            "103",
+            "107",
+            "111",
+            "115"
+        ],
+        answer: 1,
+        explanation:
+        "U25 = 11 + 24(4) = 107."
+    },
+
+    {
+        question:
+        "Sebuah toko menjual 20 produk pada hari pertama. Penjualan bertambah 5 produk setiap hari. Berapa produk terjual pada hari ke-20?",
+        options: [
+            "105",
+            "110",
+            "115",
+            "120"
+        ],
+        answer: 2,
+        explanation:
+        "U20 = 20 + 19(5) = 115."
+    },
+
+    {
+        question:
+        "Barisan 3, 9, 15, 21, ... memiliki suku pertama dan beda berturut-turut ...",
+        options: [
+            "3 dan 6",
+            "6 dan 3",
+            "3 dan 5",
+            "6 dan 6"
+        ],
+        answer: 0,
+        explanation:
+        "Suku pertama adalah 3 dan beda = 9 − 3 = 6."
+    },
+
+    {
+        question:
+        "Sebuah gedung menyusun lampu dengan pola 5, 10, 15, 20, ... Jika pola berlanjut, berapa lampu pada baris ke-18?",
+        options: [
+            "80",
+            "85",
+            "90",
+            "95"
+        ],
+        answer: 2,
+        explanation:
+        "U18 = 5 + 17(5) = 90."
+    },
+
+    {
+        question:
+        "Sebuah pola tabungan adalah Rp25.000, Rp30.000, Rp35.000, dan seterusnya. Berapa tabungan pada minggu ke-15?",
+        options: [
+            "Rp90.000",
+            "Rp95.000",
+            "Rp100.000",
+            "Rp105.000"
+        ],
+        answer: 1,
+        explanation:
+        "U15 = 25.000 + 14(5.000) = 95.000."
+    }
+
+];
+
+
+/* =====================================================
+   DATA LEVEL
+===================================================== */
+
+const levels = [
+    {
+        name: "TRAINING ZONE",
+        enemy: "GOBLIN SUKU",
+        emoji: "👹",
+        hp: 100,
+        questions: 5
+    },
+    {
+        name: "BATTLE ARENA",
+        enemy: "ROBOT BEDA",
+        emoji: "🤖",
+        hp: 150,
+        questions: 5
+    },
+    {
+        name: "REAL LIFE CITY",
+        enemy: "MONSTER SUKU-n",
+        emoji: "👾",
+        hp: 200,
+        questions: 5
+    },
+    {
+        name: "CHALLENGE CASTLE",
+        enemy: "BOSS BARISAN",
+        emoji: "🐲",
+        hp: 300,
+        questions: 5
+    },
+    {
+        name: "FINAL BOSS",
+        enemy: "MASTER ARITMATIKA",
+        emoji: "👑",
+        hp: 500,
+        questions: 5
+    }
+];
+
+
+/* =====================================================
+   STATE GAME
+===================================================== */
+
+let currentLevel = 0;
+let currentQuestion = 0;
+let playerHP = 100;
+let enemyHP = 100;
+let enemyMaxHP = 100;
+let score = 0;
+let correct = 0;
+let wrong = 0;
+let combo = 0;
+let maxCombo = 0;
+let hintUsed = 0;
+let selectedQuestions = [];
+let timerInterval;
+let timeLeft = 30;
+let answered = false;
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const menuScreen = document.getElementById("menuScreen");
+const gameScreen = document.getElementById("gameScreen");
+const resultScreen = document.getElementById("resultScreen");
+
+const playerHpBar = document.getElementById("playerHpBar");
+const enemyHpBar = document.getElementById("enemyHpBar");
+
+const playerHpText = document.getElementById("playerHpText");
+const playerHpSmall = document.getElementById("playerHpSmall");
+const enemyHpSmall = document.getElementById("enemyHpSmall");
+
+const scoreText = document.getElementById("scoreText");
+const comboText = document.getElementById("comboText");
+
+const levelText = document.getElementById("levelText");
+const levelName = document.getElementById("levelName");
+
+const enemyName = document.getElementById("enemyName");
+const enemyCharacter = document.getElementById("enemyCharacter");
+
+const questionText = document.getElementById("questionText");
+const questionNumber = document.getElementById("questionNumber");
+const optionsContainer = document.getElementById("optionsContainer");
+
+const feedback = document.getElementById("feedback");
+const timerElement = document.getElementById("timer");
+const battleArena = document.getElementById("battleArena");
+
+
+/* =====================================================
+   START GAME
+===================================================== */
+
+function startGame() {
+
+    currentLevel = 0;
+    currentQuestion = 0;
+    playerHP = 100;
+    score = 0;
+    correct = 0;
+    wrong = 0;
+    combo = 0;
+    maxCombo = 0;
+    hintUsed = 0;
+
+    showScreen(gameScreen);
+
+    loadLevel();
+}
+
+
+/* =====================================================
+   LOAD LEVEL
+===================================================== */
+
+function loadLevel() {
+
+    const level = levels[currentLevel];
+
+    enemyMaxHP = level.hp;
+    enemyHP = enemyMaxHP;
+
+    currentQuestion = 0;
+
+    selectedQuestions = shuffle([...questionBank])
+        .slice(0, level.questions);
+
+    levelText.textContent = currentLevel + 1;
+    levelName.textContent = level.name;
+
+    enemyName.textContent = level.enemy;
+    enemyCharacter.textContent = level.emoji;
+
+    updateStats();
+
+    loadQuestion();
+}
+
+
+/* =====================================================
+   LOAD QUESTION
+===================================================== */
+
+function loadQuestion() {
+
+    answered = false;
+
+    clearInterval(timerInterval);
+
+    feedback.innerHTML = "";
+
+    const q = selectedQuestions[currentQuestion];
+
+    questionNumber.textContent =
+        `ROUND ${currentQuestion + 1}`;
+
+    questionText.textContent = q.question;
+
+    optionsContainer.innerHTML = "";
+
+    const shuffledOptions = q.options.map((text,index) => ({
+        text,
+        originalIndex: index
+    }));
+
+    shuffle(shuffledOptions);
+
+    shuffledOptions.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        button.textContent = option.text;
+
+        button.onclick = () =>
+            answerQuestion(
+                option.originalIndex,
+                button
+            );
+
+        optionsContainer.appendChild(button);
+    });
+
+    startTimer();
+}
+
+
+/* =====================================================
+   ANSWER QUESTION
+===================================================== */
+
+function answerQuestion(selected, clickedButton) {
+
+    if (answered) return;
+
+    answered = true;
+
+    clearInterval(timerInterval);
+
+    const q = selectedQuestions[currentQuestion];
+
+    const buttons =
+        document.querySelectorAll(".option");
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+    });
+
+    if (selected === q.answer) {
+
+        clickedButton.classList.add("correct");
+
+        correct++;
+        combo++;
+
+        if (combo > maxCombo) {
+            maxCombo = combo;
+        }
+
+        let damage = 20 + combo * 3;
+
+        enemyHP -= damage;
+
+        if (enemyHP < 0) {
+            enemyHP = 0;
+        }
+
+        score += 100 + combo * 20;
+
+        if (combo >= 3) {
+            score += 50;
+        }
+
+        showDamage(damage);
+
+        document.getElementById("playerCharacter")
+            .classList.add("attack");
+
+        setTimeout(() => {
+            document.getElementById("playerCharacter")
+                .classList.remove("attack");
+        },500);
+
+        feedback.innerHTML = `
+            <div class="hint-box"
+                 style="background:#dcfce7;color:#166534;">
+                💥 <strong>CRITICAL HIT!</strong><br>
+                Jawaban kamu benar!<br>
+                ⚔️ Damage +${damage}<br>
+                ⭐ Score +${100 + combo * 20}<br>
+                🔥 COMBO x${combo}
+            </div>
+        `;
+
+        playSound("correct");
+
+    } else {
+
+        clickedButton.classList.add("wrong");
+
+        buttons.forEach(btn => {
+
+            const q = selectedQuestions[currentQuestion];
+
+            if (
+                btn.textContent ===
+                q.options[q.answer]
+            ) {
+                btn.classList.add("correct");
+            }
+
+        });
+
+        wrong++;
+
+        combo = 0;
+
+        playerHP -= 20;
+
+        if (playerHP < 0) {
+            playerHP = 0;
+        }
+
+        battleArena.classList.add("shake");
+
+        setTimeout(() => {
+            battleArena.classList.remove("shake");
+        },500);
+
+        feedback.innerHTML = `
+            <div class="explanation">
+                ❌ <strong>Jawaban belum tepat.</strong>
+                <br><br>
+                ${q.explanation}
+            </div>
+        `;
+
+        playSound("wrong");
+    }
+
+    updateStats();
+
+    setTimeout(() => {
+
+        if (playerHP <= 0) {
+            gameOver();
+            return;
+        }
+
+        if (enemyHP <= 0) {
+
+            currentLevel++;
+
+            if (currentLevel >= levels.length) {
+                victory();
+            } else {
+                levelComplete();
+            }
+
+            return;
+        }
+
+        currentQuestion++;
+
+        if (
+            currentQuestion >=
+            selectedQuestions.length
+        ) {
+
+            currentLevel++;
+
+            if (currentLevel >= levels.length) {
+                victory();
+            } else {
+                levelComplete();
+            }
+
+        } else {
+
+            loadQuestion();
+
+        }
+
+    },2200);
+}
+
+
+/* =====================================================
+   LEVEL COMPLETE
+===================================================== */
+
+function levelComplete() {
+
+    feedback.innerHTML = `
+        <div class="hint-box"
+             style="background:#ede9fe;color:#5b21b6;text-align:center;">
+            🎉 <strong>LEVEL SELESAI!</strong><br>
+            Bersiap menghadapi musuh berikutnya...
+        </div>
+    `;
+
+    setTimeout(() => {
+        loadLevel();
+    },1800);
+}
+
+
+/* =====================================================
+   GAME OVER
+===================================================== */
+
+function gameOver() {
+
+    clearInterval(timerInterval);
+
+    showResult(false);
+}
+
+
+/* =====================================================
+   VICTORY
+===================================================== */
+
+function victory() {
+
+    clearInterval(timerInterval);
+
+    createConfetti();
+
+    showResult(true);
+}
+
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+function showResult(win) {
+
+    showScreen(resultScreen);
+
+    const total =
+        correct + wrong;
+
+    const accuracy =
+        total === 0
+        ? 0
+        : Math.round(correct / total * 100);
+
+    document.getElementById("finalScore")
+        .textContent = score;
+
+    document.getElementById("finalAccuracy")
+        .textContent = accuracy + "%";
+
+    document.getElementById("finalCombo")
+        .textContent = maxCombo;
+
+    document.getElementById("finalCorrect")
+        .textContent = correct;
+
+    document.getElementById("finalWrong")
+        .textContent = wrong;
+
+    document.getElementById("finalLevel")
+        .textContent = Math.min(currentLevel,5);
+
+    if (win) {
+
+        document.getElementById("resultIcon")
+            .textContent = "🏆";
+
+        document.getElementById("resultTitle")
+            .textContent = "VICTORY!";
+
+        document.getElementById("resultMessage")
+            .textContent =
+            "Selamat! Kamu berhasil menjadi MASTER BARISAN ARITMATIKA!";
+
+    } else {
+
+        document.getElementById("resultIcon")
+            .textContent = "💀";
+
+        document.getElementById("resultTitle")
+            .textContent = "BATTLE OVER";
+
+        document.getElementById("resultMessage")
+            .textContent =
+            "Jangan menyerah! Pelajari kembali materinya dan coba lagi.";
+    }
+
+    let badge = "";
+
+    if (accuracy >= 90) {
+        badge = "👑 MATH CHAMPION";
+    } else if (accuracy >= 80) {
+        badge = "🏆 MATH EXPERT";
+    } else if (accuracy >= 70) {
+        badge = "⭐ MATH FIGHTER";
+    } else if (accuracy >= 60) {
+        badge = "💪 APPRENTICE";
+    } else {
+        badge = "🌱 KEEP TRAINING";
+    }
+
+    document.getElementById("badge")
+        .textContent = badge;
+
+    saveHighScore();
+}
+
+
+/* =====================================================
+   HINT
+===================================================== */
+
+function useHint() {
+
+    if (answered) return;
+
+    if (hintUsed >= 3) {
+
+        alert("💡 Kesempatan hint sudah habis!");
+
+        return;
+    }
+
+    const q = selectedQuestions[currentQuestion];
+
+    hintUsed++;
+
+    score = Math.max(0, score - 20);
+
+    feedback.innerHTML = `
+        <div class="hint-box">
+            💡 <strong>HINT:</strong><br>
+            ${getHint(q)}
+            <br><br>
+            <small>Hint digunakan ${hintUsed}/3</small>
+        </div>
+    `;
+
+    updateStats();
+}
+
+
+function getHint(q) {
+
+    if (
+        q.question.includes("beda") ||
+        q.question.includes("pola")
+    ) {
+
+        return "Coba kurangkan suku kedua dengan suku pertama untuk mendapatkan beda.";
+
+    }
+
+    return "Tentukan terlebih dahulu suku pertama (a), beda (b), dan nomor suku (n). Kemudian gunakan rumus Un = a + (n − 1)b.";
+}
+
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+function startTimer() {
+
+    timeLeft = 30;
+
+    updateTimer();
+
+    timerInterval = setInterval(() => {
+
+        timeLeft--;
+
+        updateTimer();
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timerInterval);
+
+            if (!answered) {
+
+                timeOut();
+
+            }
+
+        }
+
+    },1000);
+}
+
+
+function updateTimer() {
+
+    timerElement.textContent =
+        `⏱️ Waktu: ${timeLeft} detik`;
+
+    if (timeLeft <= 10) {
+
+        timerElement.classList.add("warning");
+
+    } else {
+
+        timerElement.classList.remove("warning");
+
+    }
+}
+
+
+function timeOut() {
+
+    answered = true;
+
+    wrong++;
+    combo = 0;
+
+    playerHP -= 15;
+
+    if (playerHP < 0) {
+        playerHP = 0;
+    }
+
+    const q = selectedQuestions[currentQuestion];
+
+    document.querySelectorAll(".option")
+        .forEach(btn => btn.disabled = true);
+
+    feedback.innerHTML = `
+        <div class="explanation"
+             style="border-color:#ef4444;">
+            ⏰ <strong>WAKTU HABIS!</strong><br><br>
+            Jawaban benar:
+            <strong>${q.options[q.answer]}</strong>
+            <br><br>
+            ${q.explanation}
+        </div>
+    `;
+
+    updateStats();
+
+    setTimeout(() => {
+
+        if (playerHP <= 0) {
+            gameOver();
+            return;
+        }
+
+        currentQuestion++;
+
+        if (
+            currentQuestion >=
+            selectedQuestions.length
+        ) {
+
+            currentLevel++;
+
+            if (currentLevel >= levels.length) {
+                victory();
+            } else {
+                levelComplete();
+            }
+
+        } else {
+
+            loadQuestion();
+
+        }
+
+    },2200);
+}
+
+
+/* =====================================================
+   UPDATE STATS
+===================================================== */
+
+function updateStats() {
+
+    playerHpText.textContent = playerHP;
+
+    playerHpSmall.textContent =
+        `${playerHP}/100`;
+
+    enemyHpSmall.textContent =
+        `${enemyHP}/${enemyMaxHP}`;
+
+    scoreText.textContent = score;
+
+    comboText.textContent = combo;
+
+    playerHpBar.style.width =
+        `${playerHP}%`;
+
+    enemyHpBar.style.width =
+        `${(enemyHP/enemyMaxHP)*100}%`;
+}
+
+
+/* =====================================================
+   DAMAGE EFFECT
+===================================================== */
+
+function showDamage(amount) {
+
+    const damage =
+        document.createElement("div");
+
+    damage.className = "damage";
+
+    damage.textContent =
+        `-${amount}`;
+
+    damage.style.left =
+        `${55 + Math.random()*20}%`;
+
+    damage.style.top =
+        "30%";
+
+    battleArena.appendChild(damage);
+
+    setTimeout(() => {
+        damage.remove();
+    },1000);
+}
+
+
+/* =====================================================
+   SCREEN
+===================================================== */
+
+function showScreen(screen) {
+
+    document.querySelectorAll(".screen")
+        .forEach(s => s.classList.remove("active"));
+
+    screen.classList.add("active");
+}
+
+
+/* =====================================================
+   MENU
+===================================================== */
+
+function backToMenu() {
+
+    clearInterval(timerInterval);
+
+    showScreen(menuScreen);
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+function showMaterial() {
+
+    document
+        .getElementById("materialModal")
+        .classList.add("show");
+
+}
+
+
+function showGuide() {
+
+    document
+        .getElementById("guideModal")
+        .classList.add("show");
+
+}
+
+
+function closeModal(id) {
+
+    document
+        .getElementById(id)
+        .classList.remove("show");
+
+}
+
+
+/* =====================================================
+   COPY RESULT
+===================================================== */
+
+function copyResult() {
+
+    const total =
+        correct + wrong;
+
+    const accuracy =
+        total === 0
+        ? 0
+        : Math.round(correct / total * 100);
+
+    const text = `
+HASIL BATTLE BARISAN ARITMATIKA
+================================
+⭐ Score       : ${score}
+🎯 Akurasi     : ${accuracy}%
+✅ Jawaban benar: ${correct}
+❌ Jawaban salah: ${wrong}
+🔥 Combo terbaik: ${maxCombo}
+🏅 Level       : ${Math.min(currentLevel,5)}
+================================
+`;
+
+    navigator.clipboard.writeText(text)
+        .then(() => {
+
+            alert(
+                "✅ Hasil berhasil disalin!"
+            );
+
+        })
+        .catch(() => {
+
+            alert(
+                "Silakan salin hasil secara manual."
+            );
+
+        });
+}
+
+
+/* =====================================================
+   HIGH SCORE
+===================================================== */
+
+function saveHighScore() {
+
+    const oldScore =
+        Number(localStorage.getItem("barisanHighScore") || 0);
+
+    if (score > oldScore) {
+
+        localStorage.setItem(
+            "barisanHighScore",
+            score
+        );
+
+    }
+}
+
+
+/* =====================================================
+   SHUFFLE
+===================================================== */
+
+function shuffle(array) {
+
+    for (
+        let i = array.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(Math.random() * (i + 1));
+
+        [
+            array[i],
+            array[j]
+        ] =
+        [
+            array[j],
+            array[i]
+        ];
+    }
+
+    return array;
+}
+
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+function createParticles() {
+
+    const container =
+        document.getElementById("particles");
+
+    for (let i = 0; i < 25; i++) {
+
+        const p =
+            document.createElement("div");
+
+        p.className = "particle";
+
+        p.style.left =
+            Math.random() * 100 + "%";
+
+        p.style.top =
+            Math.random() * 100 + "%";
+
+        p.style.animationDelay =
+            Math.random() * 5 + "s";
+
+        p.style.animationDuration =
+            5 + Math.random() * 7 + "s";
+
+        container.appendChild(p);
+    }
+}
+
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+function createConfetti() {
+
+    const symbols = [
+        "🎉",
+        "⭐",
+        "✨",
+        "🏆",
+        "🎊",
+        "💥"
+    ];
+
+    for (let i = 0; i < 50; i++) {
+
+        const c =
+            document.createElement("div");
+
+        c.className = "confetti";
+
+        c.textContent =
+            symbols[
+                Math.floor(
+                    Math.random() * symbols.length
+                )
+            ];
+
+        c.style.left =
+            Math.random() * 100 + "%";
+
+        c.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        document.body.appendChild(c);
+
+        setTimeout(() => {
+            c.remove();
+        },3500);
+    }
+}
+
+
+/* =====================================================
+   SIMPLE SOUND
+===================================================== */
+
+let audioContext;
+
+function playSound(type) {
+
+    try {
+
+        if (!audioContext) {
+
+            audioContext =
+                new (
+                    window.AudioContext ||
+                    window.webkitAudioContext
+                )();
+
+        }
+
+        const oscillator =
+            audioContext.createOscillator();
+
+        const gain =
+            audioContext.createGain();
+
+        oscillator.connect(gain);
+
+        gain.connect(
+            audioContext.destination
+        );
+
+        if (type === "correct") {
+
+            oscillator.frequency.value = 700;
+            gain.gain.value = .08;
+
+        } else {
+
+            oscillator.frequency.value = 180;
+            gain.gain.value = .08;
+
+        }
+
+        oscillator.start();
+
+        oscillator.stop(
+            audioContext.currentTime + .15
+        );
+
+    } catch(e) {
+        console.log("Audio tidak tersedia.");
+    }
+}
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+createParticles();
+
+</script>
+
+</body>
+</html>
